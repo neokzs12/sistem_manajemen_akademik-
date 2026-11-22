@@ -1,0 +1,176 @@
+
+<html>
+
+    <?php   ob_Start();
+            session_start();
+            if(!isset($_SESSION['useremail']))
+            header ('location:login.php');
+    ?>
+
+
+        <?php 
+        include "bagiankode/head.php"; 
+        ?>
+        <?php
+        include "bagiankode/menunav.php";
+        ?>
+        <div id="layoutSidenav">
+        <?php 
+        include "bagiankode/menu.php";
+        ?>
+            <div id="layoutSidenav_content">
+                <main>
+                    <div class="container-fluid px-4">
+                        <h1 class="mt-4">Dashboard</h1>
+                        <ol class="breadcrumb mb-4">
+                            <li class="breadcrumb-item active">Dashboard</li>
+</ol>
+
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Edit RUang</title>
+        <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+        <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.9/css/select2.min.css">
+        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css">
+
+        
+    </head>
+    <body>
+        <?php
+        include("includes/config.php");
+
+        $no_Ruang = $_GET["ubahruang"];
+        $edit = mysqli_query($conn, "SELECT * FROM ruang WHERE no_Ruang = '$no_Ruang'");
+        $row_edit = mysqli_fetch_array($edit);
+
+     
+
+        if (isset($_POST["Ubah"])) {
+            $no_Ruang = $_POST['no_Ruang'];
+            $tgl_Ujian = $_POST['tgl_Ujian'];
+            $jam_Mulai = $_POST['jam_Mulai'];
+            $Keterangan = $_POST['Keterangan'];
+
+            mysqli_query($conn, "UPDATE ruang SET no_Ruang='$no_Ruang', tgl_Ujian='$tgl_Ujian', jam_Mulai='$jam_Mulai', Keterangan='$Keterangan' WHERE no_Ruang = '$no_Ruang'");
+            header("Location: inputruang.php");
+        }
+
+           
+        
+
+        /**pencarian daata */
+
+        /**end pencarian data */
+
+        $dataruang = mysqli_query($conn, "select * from ruang");
+        ?>
+
+    <div class="row">
+        <div class="col-1"></div>
+        <div class="col-10">
+            <form method="POST">
+                    <div class="row mb-3 mt-5">
+    <div class="row mb-3">
+        <label for="no_Ruang" class="col-sm-2 col-form-label">ID Ruang</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" id="no_Ruang" name="no_Ruang"
+                placeholder="Nomor Ruang" maxlength="10" required="" value="<?php echo $row_edit["no_Ruang"]; ?>">
+        </div>
+    </div>  
+
+    <div class="row mb-3">
+        <label for="tgl_Ujian" class="col-sm-2 col-form-label">Tanggal Ujian</label>
+        <div class="col-sm-10">
+            <input type="date" class="form-control" id="tgl_Ujian" name="tgl_Ujian"
+                placeholder="Tanggal Ujian" required="" value="<?php echo $row_edit["tgl_Ujian"]; ?>">
+        </div>
+        </div>
+
+    <div class="row mb-3">
+        <label for="jam_Mulai" class="col-sm-2 col-form-label">Jam Mulai</label>
+        <div class="col-sm-10">
+            <input type="time" class="form-control" id="jam_Mulai" name="jam_Mulai"
+                placeholder="Jam Mulai" required="" value="<?php echo $row_edit["jam_Mulai"]; ?>">
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label for="Keterangan" class="col-sm-2 col-form-label">Keterangan</label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" id="Keterangan" name="Keterangan"
+                placeholder="Keterangan" required="" value="<?php echo $row_edit["Keterangan"]; ?>">
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-2"></div>
+        <div class="col-10">
+            <input type="submit" class="btn btn-success" value="Ubah" name="Ubah">
+            <input type="reset" class="btn btn-danger" value="Batal" name="Batal">
+        </div>
+    </div>
+
+    </form>
+    <div class="1"></div>
+    </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-1"></div>
+        <div class="col-10">
+            <div class="jumobtron mt-5 mb-3">
+                <h1 class="display-5">Daftar Ruangan</h1>
+            </div>
+
+            <table class="table table-success table-striped table-hover">
+                <tr class="info">
+                    <th>ID Ruangan</th>
+                    <th>Tanggal Ujian</th>
+                    <th>Jam Mulai</th>
+                    <th>Keterangan</th>
+                    <th colspan="2" style="text-align: center;">Aksi</th>
+                </tr>
+
+                <?php { ?>
+                    <?php while ($row = mysqli_fetch_array($dataruang))
+                        { ?>
+                        <tr class="danger">
+                            <td><?php echo $row['no_Ruang']; ?></td>
+                            <td><?php echo $row['tgl_Ujian']; ?></td>
+                            <td><?php echo $row['jam_Mulai']; ?></td>
+                            <td><?php echo $row['Keterangan']; ?></td>
+                            
+                            <td>
+                                <a href="editruang.php?ubahruang=<?php echo $row["no_Ruang"]?>" class="btn btn-success" title="EDIT">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+  <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+  <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+</svg>
+                                </td>
+                                <td>
+                                    <a href="#" class="btn btn-danger" title="HAPUS">
+                                    <i class="bi bi-trash"></i>
+                                </td>
+                        </tr>
+                    <?php } ?>
+                <?php } ?>
+
+                        </table>
+                        </div>
+                        </div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<Script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.9/js/select2.min.js"></script>
+
+    </body>
+    </main>
+                    <?php
+                    include 'bagiankode/footer.php';
+                ?>
+            </div>
+        </div>
+    <?php 
+    include "bagiankode/jsscript.php";
+    ?>
+    </html>

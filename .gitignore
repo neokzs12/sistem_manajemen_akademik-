@@ -1,0 +1,17 @@
+# Browser debugging source maps (saves space, not needed to run the site)
+*.map
+
+# Accidental duplicate/copy files
+*copy*
+*Copy*
+
+# Operating System & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+*.tmp
